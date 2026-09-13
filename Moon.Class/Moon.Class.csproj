@@ -13,5 +13,7 @@
         <ProjectReference Include="..\..\library\Moon.Game\Moon.Game.fsproj" />
         <ProjectReference Include="..\Moon.Injection.Class\Moon.Injection.Class.csproj" />
         <ProjectReference Include="..\Moon.View\Moon.View.fsproj" />
+        <ProjectReference Include="..\Moon.Physics\Moon.Physics.fsproj" />
+        <ProjectReference Include="..\..\library\Moon.Utils\Moon.Utils.fsproj" />
     </ItemGroup>
 </Project>

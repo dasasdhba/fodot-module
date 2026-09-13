@@ -1,4 +1,3 @@
-using Moon;
 using Godot;
 
 namespace Moon;
@@ -26,8 +25,8 @@ public partial class Radius2D : Node2D
     [Export]
     public Radius2DProcessCallback ProcessCallback { get; set; }
         = Radius2DProcessCallback.Physics;
-        
-    public Vector2 Origin { get ;set; }
+
+    public Vector2 Origin { get; set; }
 
     public Radius2D() : base()
     {
@@ -44,5 +43,5 @@ public partial class Radius2D : Node2D
         var radius = Transposed ? Radius.Transpose() : Radius;
         Position = Origin + Vector2.Right.Rotated(Phase) * radius;
     }
-    
+
 }

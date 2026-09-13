@@ -8,6 +8,7 @@ module MoonPhysics2D =
     let bodyMaxRecovery = 4f
     let bodyRecoveryScale = 2f
     let blockPushTolerance = 8f
+    let slideShiftLen = 0.1f
 
     let private bodyQueries =
         WeakMeta<PhysicsQueryShape2D>()
@@ -69,6 +70,7 @@ module MoonPhysics3D =
     let bodyMaxRecovery = 0.2f
     let bodyRecoveryScale = 2f
     let blockPushTolerance = 0.32f
+    let slideShiftLen = 0.01f
 
     let private bodyQueries =
         WeakMeta<PhysicsQueryShape3D>()

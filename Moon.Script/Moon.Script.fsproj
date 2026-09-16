@@ -16,7 +16,6 @@
         <Compile Include="DeferredFollower2D.fs" />
         <Compile Include="StageUI.fs" />
         <Compile Include="View2D.fs" />
-        <Compile Include="Platformer.fs" />
     </ItemGroup>
 
     <ItemGroup>

@@ -2,7 +2,7 @@ namespace Moon
 
 open Godot
 
-[<FScript(typeof<DeferredFollower2D>)>]
+[<FScript>]
 type private DeferredFollower2DScript(follower : DeferredFollower2D) =
     let physics =
         follower.ProcessCallback =

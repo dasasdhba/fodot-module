@@ -2,7 +2,7 @@ namespace Moon
 
 open Godot
 
-[<FScript(typeof<MarkerFlipSync>)>]
+[<FScript>]
 type private MarkerFlipSyncScript (marker : MarkerFlipSync) =
 
     let physics = marker.ProcessCallback = MarkerFlipSync.MarkerFlipSyncProcessCallback.Physics

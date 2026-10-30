@@ -2,7 +2,7 @@ namespace Moon
 
 open Godot
 
-[<FScript(typeof<SpriteDir>)>]
+[<FScript>]
 type private SpriteDirScript(d : SpriteDir) =
     let spr = d |> Node.tryGetParent<CanvasItem>
     let mov = d |> Node.tryGetNode d.TrackingNode

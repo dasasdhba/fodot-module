@@ -14,7 +14,7 @@ module private MoonPhysicsServer3D =
     let blocks =
         SortedFlushPhysicsPool<CollisionObject3D * (MoonBlock3D * Lazy<MoonPlatform3D option>)>(fun d -> d |> fst :> Node)
 
-    [<FScript(typeof<MoonBody3D>)>]
+    [<FScript>]
     type MoonBody3DScript(arg : MoonBody3D) =
         do
             arg
@@ -24,7 +24,7 @@ module private MoonPhysicsServer3D =
                 bodies.Track data
             )
 
-    [<FScript(typeof<MoonBlock3D>)>]
+    [<FScript>]
     type MoonBlock3DScript(arg : MoonBlock3D) =
         do
             arg

@@ -4,7 +4,7 @@ open System
 open System.Threading
 open Godot
 
-[<FScript(typeof<ShadowCaster2D>)>]
+[<FScript>]
 type private ShadowCaster2DScript(caster : ShadowCaster2D) =
     let physics =
         caster.ProcessCallback = ShadowCaster2D.ShadowCaster2DProcessCallback.Physics

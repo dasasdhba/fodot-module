@@ -1,6 +1,6 @@
 namespace Moon
 
-[<FScript(typeof<View2DHost>)>]
+[<FScript>]
 type private View2DHostScript(host : View2DHost) =
     do host.add_Ready (fun _ ->
         host
@@ -28,7 +28,7 @@ type private View2DHostScript(host : View2DHost) =
         )
     )
 
-[<FScript(typeof<View2DSetting>)>]
+[<FScript>]
 type private View2DSettingScript(setting : View2DSetting) =
     let apply (v : View2D) =
         if setting.RegionOverride then

@@ -1,6 +1,6 @@
 namespace Moon
 
-[<FScript(typeof<NodeToggle>)>]
+[<FScript>]
 type private NodeToggleScript(node: NodeToggle) =
 
     let toggle =

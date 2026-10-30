@@ -2,7 +2,7 @@ namespace Moon
 
 open Godot
 
-[<FScript(typeof<Rotator>)>]
+[<FScript>]
 type private RotatorScript(rot : Rotator) =
     let physics = rot.ProcessCallback = Rotator.RotatorProcessCallback.Physics
     let parent = rot |> Node.tryGetParent<CanvasItem>

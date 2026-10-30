@@ -34,7 +34,7 @@ module private StageUI =
         if syncVisibility then
             node.Visible <- target.IsVisibleInTree() && not (target |> Node3D.isBehindCamera)
 
-[<FScript(typeof<StageUI>)>]
+[<FScript>]
 type private StageUIScript(node : StageUI) =
     let parent = node |> Node.tryGetParent<Node>
     let tracking2D =
@@ -76,7 +76,7 @@ type private StageUIScript(node : StageUI) =
             node |> Engine.addProcess node.PhysicsProcess update |> ignore
         )
 
-[<FScript(typeof<StagePersistantUI>)>]
+[<FScript>]
 type private StagePersistantUIScript(marker : StagePersistantUI) =
     let getUi () =
         let stage = marker |> Node.getStage

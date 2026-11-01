@@ -68,7 +68,7 @@ type View2D(view : Viewport) =
             |> Seq.fold (fun p t ->
                 let o = t.Translation p
                 let d = p - o
-                o + t.Transform.AffineInverse() * d
+                o + t.Transform.BasisXformInv(d)
             ) pos
 
         let trans = transform * center

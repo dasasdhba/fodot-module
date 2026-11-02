@@ -56,7 +56,7 @@ type ViewShake =
                 if freq >= this.Frequency then
                     freq <- freq - this.Frequency
                     lastAngle <- lastAngle + Mathe.RandfRange (90f, 270f)
-                    offset <- this.Radius.Rotated (Mathf.DegToRad lastAngle)
+                    offset <- this.Radius * Vector2.Right.Rotated (Mathf.DegToRad lastAngle)
 
                 if this.Time > 0.0 &&
                    (

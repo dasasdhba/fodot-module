@@ -255,7 +255,10 @@ module private MoonPhysicsServer2D =
 
             let motion = guess + snap
             let pushMotion = normal * (motion.Dot normal)
-            let snapMotion = motion - pushMotion
+
+            // Recovery may travel tangentially along the initial guessed normal.
+            // Only inherit the block motion along the final contact tangent.
+            let snapMotion = guess.Slide normal
 
             // however normal can still be inaccurate
             // we need another recovery if necessary
@@ -319,7 +322,7 @@ module private MoonPhysicsServer2D =
                 // this must be a crash
                 brg.EmitSignalCrashed ()
 
-            snapMotion
+            normal, snapMotion
 
         let currentAf = shift.AffineInverse()
 
@@ -366,13 +369,13 @@ module private MoonPhysicsServer2D =
                     | _ -> Some v
 
                 |> Option.map (fun v ->
-                    let m = pushThrough col b cid q -diff v
+                    let normal, m = pushThrough col b cid q -diff v
 
                     b
-                    |> bodyGetSnap v
+                    |> bodyGetSnap normal
                     |> Option.map (fun s -> col, b, s, m)
                     |> Option.map Ok
-                    |> Option.defaultWith (fun _ -> Result.Error col)
+                    |> Option.defaultWith (fun _ -> Result.Error (col, normal))
                 )
             )
 
@@ -417,6 +420,14 @@ module private MoonPhysicsServer2D =
                     let local = currentAf * contact
                     let prev = origin * local
                     let motion = contact - prev
+                    // The normal displacement was already handled by pushThrough.
+                    // Keep its safety gap and inherit only the remaining tangent motion.
+                    let motion =
+                        pushOnly
+                        |> Seq.tryPick (fun (c, normal) ->
+                            if col = c then Some (motion.Slide normal) else None
+                        )
+                        |> Option.defaultValue motion
                     if motion = Vector2.Zero then None else
 
                     b.EmitSignalSnapped(block, s)
@@ -428,7 +439,7 @@ module private MoonPhysicsServer2D =
 
         let snapped = snapped |> Array.ofSeq
 
-        arg.LastPushed <- lazy (pushOnly |> Array.ofSeq)
+        arg.LastPushed <- lazy (pushOnly |> Seq.map fst |> Array.ofSeq)
         arg.LastSnapped <- lazy (snapped |> Array.map fst)
 
         snapped

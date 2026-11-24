@@ -52,7 +52,7 @@ type PhysicsQueryShape2D(node : CollisionObject2D, param : PhysicsQueryBasicPara
     interface IPhysicsQuery with
         member val Param = param with get, set
 
-    member val private Col = node
+    member val Node = node
     member val State = state
     member val Margin = -1e-2f with get, set
     member val HitFromInside = false with get, set
@@ -96,6 +96,7 @@ type PhysicsShapeQuerier2D(parent : PhysicsQueryShape2D, shapes: (Shape2D * Tran
             seq {
                 let query = new PhysicsShapeQueryParameters2D()
                 query |> (this :> IPhysicsQuery).Param.Attach
+                query.CanvasItem <- parent.Node
                 query.Margin <- margin
 
                 for s, gt in shapes do
@@ -123,6 +124,7 @@ type PhysicsShapeQuerier2D(parent : PhysicsQueryShape2D, shapes: (Shape2D * Tran
             seq {
                 let query = new PhysicsShapeQueryParameters2D()
                 query |> (this :> IPhysicsQuery).Param.Attach
+                query.CanvasItem <- parent.Node
                 query.Margin <- margin
 
                 let inside =
@@ -188,6 +190,7 @@ type PhysicsShapeQuerier2D(parent : PhysicsQueryShape2D, shapes: (Shape2D * Tran
             seq {
                 let query = new PhysicsShapeQueryParameters2D()
                 query |> (this :> IPhysicsQuery).Param.Attach
+                query.CanvasItem <- parent.Node
                 query.Margin <- margin
 
                 let insideUnfold() =
@@ -214,7 +217,7 @@ type PhysicsQueryShape2D with
         PhysicsShapeQuerier2D(this, shapes)
 
     member this.Build ()=
-        this.BuildBy (PhysicsQueryShape2D.getShapes this.Col |> Array.ofSeq)
+        this.BuildBy (PhysicsQueryShape2D.getShapes this.Node |> Array.ofSeq)
 
 type PhysicsQueryShape3D(node : CollisionObject3D, param : PhysicsQueryBasicParameters) =
 
@@ -225,7 +228,7 @@ type PhysicsQueryShape3D(node : CollisionObject3D, param : PhysicsQueryBasicPara
     interface IPhysicsQuery with
         member val Param = param with get, set
 
-    member val private Col = node
+    member val Node = node
     member val State = state
     member val Margin = -0.1f with get, set
     member val HitFromInside = false with get, set
@@ -269,6 +272,7 @@ type PhysicsShapeQuerier3D(parent : PhysicsQueryShape3D, shapes: (Shape3D * Tran
             seq {
                 let query = new PhysicsShapeQueryParameters3D()
                 query |> (this :> IPhysicsQuery).Param.Attach
+                query.Node3D <- parent.Node
                 query.Margin <- margin
 
                 for s, gt in shapes do
@@ -296,6 +300,7 @@ type PhysicsShapeQuerier3D(parent : PhysicsQueryShape3D, shapes: (Shape3D * Tran
             seq {
                 let query = new PhysicsShapeQueryParameters3D()
                 query |> (this :> IPhysicsQuery).Param.Attach
+                query.Node3D <- parent.Node
                 query.Margin <- margin
 
                 let inside =
@@ -361,6 +366,7 @@ type PhysicsShapeQuerier3D(parent : PhysicsQueryShape3D, shapes: (Shape3D * Tran
             seq {
                 let query = new PhysicsShapeQueryParameters3D()
                 query |> (this :> IPhysicsQuery).Param.Attach
+                query.Node3D <- parent.Node
                 query.Margin <- margin
 
                 let insideUnfold() =
@@ -387,4 +393,4 @@ type PhysicsQueryShape3D with
         PhysicsShapeQuerier3D(this, shapes)
 
     member this.Build ()=
-        this.BuildBy (PhysicsQueryShape3D.getShapes this.Col |> Array.ofSeq)
+        this.BuildBy (PhysicsQueryShape3D.getShapes this.Node |> Array.ofSeq)

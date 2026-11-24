@@ -23,6 +23,7 @@ type PhysicsQueryRaycast2D(node : CanvasItem, param : PhysicsQueryBasicParameter
             seq {
                 let query = new PhysicsRayQueryParameters2D()
                 query |> (this :> IPhysicsQuery).Param.Attach
+                query.CanvasItem <- node
                 query.From <- from
                 query.To <- to'
                 query.HitFromInside <- hitFromInside
@@ -73,6 +74,7 @@ type PhysicsQueryRaycast3D(node : Node3D, param : PhysicsQueryBasicParameters) =
             seq {
                 let query = new PhysicsRayQueryParameters3D()
                 query |> (this :> IPhysicsQuery).Param.Attach
+                query.Node3D <- node
                 query.From <- from
                 query.To <- to'
                 query.HitFromInside <- hitFromInside

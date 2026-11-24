@@ -20,6 +20,7 @@ type PhysicsQueryPoint2D(node : CanvasItem, param : PhysicsQueryBasicParameters)
 
             let query = new PhysicsPointQueryParameters2D()
             query |> (this :> IPhysicsQuery).Param.Attach
+            query.CanvasItem <- node
             query.Position <- position
             query.CanvasInstanceId <- node.GetInstanceId()
 
@@ -50,6 +51,7 @@ type PhysicsQueryPoint3D(node : Node3D, param : PhysicsQueryBasicParameters) =
 
             let query = new PhysicsPointQueryParameters3D()
             query |> (this :> IPhysicsQuery).Param.Attach
+            query.Node3D <- node
             query.Position <- position
 
             s.IntersectPoint (query, maxResult) |> PhysicsQueryResult.From

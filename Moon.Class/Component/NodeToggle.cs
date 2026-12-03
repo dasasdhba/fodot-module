@@ -5,6 +5,16 @@ namespace Moon;
 [GlobalClass]
 public abstract partial class NodeToggle : Node
 {
+    public enum InterpMode
+    {
+        Linear,
+        Quad,
+        Cubic
+    }
+
+    [Export]
+    public InterpMode Interpolation { get; set; } = InterpMode.Linear;
+
     [ExportGroup("NodeToggle", "Editor")]
     [Export]
     public bool EditorFlag { get; set; } = true;

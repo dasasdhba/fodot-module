@@ -3,6 +3,7 @@ module Moon.GlobalStage
 open Moon
 open Godot
 open Godot.Editor
+open FSharp.Generic
 
 // this one works fine for single stage game
 // for multiple stage case, it's encouraged to write your own global stage
@@ -26,8 +27,10 @@ type private GlobalStage (node : Control) =
     do node.add_Ready (fun _ ->
         let first =
 #if DEBUG
-            let file = FileAccess.Open(MoonEditor.DebugScenePath, FileAccess.ModeFlags.Read)
-            using file _.GetLine()
+            MoonEditor.GetDebugParam("moon_debug_scene")
+            |> Dict.tryGetValue "path"
+            |> Option.map Variant.toType<string>
+            |> Option.defaultValue MoonEditor.ProjectMainScene
 #else
             MoonEditor.ProjectMainScene
 #endif

@@ -50,10 +50,10 @@ type View2D(view : Viewport) =
             container
             |> Option.bind (fun c ->
                 c
-                |> CanvasItem.tryGetShaderParamAs<Vector2> "zoom"
+                |> CanvasItem.tryGetInstanceShaderParamAs<Vector2> "zoom"
                 |> Option.map (fun _ ->
                     let sz = Vector2(max 1f zoom.X, max 1f zoom.Y)
-                    c |> CanvasItem.setShaderParam "zoom" sz
+                    c |> CanvasItem.setInstanceShaderParam "zoom" sz
                     Vector2(min 1f zoom.X, min 1f zoom.Y)
                 )
             )

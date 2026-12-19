@@ -2,8 +2,8 @@ shader_type canvas_item;
 
 // make sure filter = linear
 
-uniform vec2 zoom = vec2(1.0);
-uniform vec2 zoom_pivot = vec2(0.5);
+instance uniform vec2 zoom = vec2(1.0);
+instance uniform vec2 zoom_pivot = vec2(0.5);
 
 varying vec4 modulate;
 

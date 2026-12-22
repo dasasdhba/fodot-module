@@ -11,6 +11,7 @@ namespace Moon;
 /// handle multiple save / load calls.
 /// For most games, a single SaveNode should be enough.
 /// </summary>
+[Tool]
 public partial class SaveNode : Node
 {
 
@@ -31,13 +32,15 @@ public partial class SaveNode : Node
 
     public SaveNode() : base()
     {
+        if (Engine.IsEditorHint()) return;
+
         Ready += () =>
         {
             DefaultValues = ExportDictionary();
 
 #if DEBUG
             var config = new ConfigFile();
-            if (config.Load(DebugTable) == Error.Ok)
+            if (!string.IsNullOrEmpty(DebugTable) && !string.IsNullOrEmpty(SectionKey) && config.Load(DebugTable) == Error.Ok)
             {
                 var debug = config.GetSection(SectionKey);
                 ImportDictionary(debug);
@@ -79,6 +82,13 @@ public partial class SaveNode : Node
 
             Set(name, value);
         }
+    }
+
+    public ConfigFile ExportConfig(string section)
+    {
+        var config = new ConfigFile();
+        config.SetSection(section, ExportDictionary());
+        return config;
     }
 
     public void Save(string file, string section)

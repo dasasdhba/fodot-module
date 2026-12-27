@@ -4,8 +4,10 @@ using Godot.Warning;
 namespace Moon;
 
 [GlobalClass, ChildOf("CanvasItem")]
-public partial class AlphaToggle : NodeToggle
+public partial class AlphaToggle : NodeToggle, IFScripts
 {
+    public string[] GetFScripts() => ["component"];
+        
     /// <summary>
     /// It's recommended to increase process priority to make this work.
     /// </summary>

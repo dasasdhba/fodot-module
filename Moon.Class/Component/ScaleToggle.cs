@@ -4,8 +4,10 @@ using Godot.Warning;
 namespace Moon;
 
 [GlobalClass, ChildOf("CanvasItem")]
-public partial class ScaleToggle : NodeToggle
+public partial class ScaleToggle : NodeToggle, IFScripts
 {
+    public string[] GetFScripts() => ["component"];
+        
     [Export]
     public float MaxScale { get; set; } = 1.0f;
 

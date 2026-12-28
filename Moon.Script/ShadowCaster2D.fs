@@ -4,6 +4,18 @@ open System
 open System.Threading
 open Godot
 
+type ShadowInfo2D = {
+    Texture : Texture2D
+    Transform : Transform2D
+    ZIndex : int
+    Modulate : Color
+    SelfModulate : Color
+    Material : Material
+}
+
+type IShadowCaster2D =
+    abstract member ProcessShadow : float * ShadowInfo2D -> ShadowInfo2D
+
 [<FScript>]
 type private ShadowCaster2DScript(caster : ShadowCaster2D) =
     let physics =
@@ -11,9 +23,20 @@ type private ShadowCaster2DScript(caster : ShadowCaster2D) =
 
     let items =
         caster.ShadowItems
-        |> Seq.map (fun p -> caster |> Node.tryGetNode<CanvasItem> p)
-        |> Seq.choose id
+        |> Seq.choose (fun p -> caster |> Node.tryGetNode<CanvasItem> p)
         |> Array.ofSeq
+
+    let processor = lazy (
+        caster |> GodotObject.tryGetScript<IShadowCaster2D>
+    )
+
+    let processShadow (progress : float) (info : ShadowInfo2D) =
+        match processor.Value with
+        | Some p -> p.ProcessShadow(progress, info)
+        | None ->
+            let m = info.Modulate
+            let m = m |> Color.withA (m.A * float32 (1.0 - progress))
+            { info with Modulate = m }
 
     let root =
         caster |> Node.tryGetNode<CanvasItem> caster.Root
@@ -49,14 +72,14 @@ type private ShadowCaster2DScript(caster : ShadowCaster2D) =
                         else
                             c.Material
 
-                    Some (
-                        c.GetGlobalTransform(),
-                        c.ZIndex + caster.ZIndex,
-                        c.Modulate,
-                        c.SelfModulate,
-                        material,
-                        t
-                    )
+                    {
+                        Transform = c.GetGlobalTransform()
+                        ZIndex = c.ZIndex + caster.ZIndex
+                        Modulate = c.Modulate
+                        SelfModulate = c.SelfModulate
+                        Material = material
+                        Texture = t
+                    } |> Some
                 | _ -> None
             )
 
@@ -69,16 +92,15 @@ type private ShadowCaster2DScript(caster : ShadowCaster2D) =
             timer <- timer + delta
             let s = timer / time
             for info in infos do
-                let transform, zIndex, modulate, selfModulate, material, texture = info
-                let m = modulate |> Color.withA (modulate.A * float32 (1.0 - s))
+                let info = processShadow s info
                 drawer.SetDrawGlobal true
                 drawer.SetDrawIndex index
-                drawer.SetDrawTransform transform
-                drawer.SetDrawZIndex zIndex
-                drawer.SetDrawModulate m
-                drawer.SetDrawSelfModulate selfModulate
-                drawer.SetDrawMaterial material
-                drawer.QueuedDrawTexture(texture, Vector2.Zero)
+                drawer.SetDrawTransform info.Transform
+                drawer.SetDrawZIndex info.ZIndex
+                drawer.SetDrawModulate info.Modulate
+                drawer.SetDrawSelfModulate info.SelfModulate
+                drawer.SetDrawMaterial info.Material
+                drawer.QueuedDrawTexture(info.Texture, Vector2.Zero)
 
             s >= 1.0
         )

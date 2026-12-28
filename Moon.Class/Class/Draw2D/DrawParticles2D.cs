@@ -18,6 +18,11 @@ public abstract partial class DrawParticles2D : DrawProcess2D
     /// </summary>
     protected abstract IEnumerable<Func<double, bool>> ParticleSetup();
 
+    /// <summary>
+    /// Increase 1 for each particle setup calls. Clear up when not emitting.
+    /// </summary>
+    protected int ParticleIndex { get; private set; }
+
     public DrawParticles2D() : base()
     {
         Ready += () =>
@@ -28,6 +33,11 @@ public abstract partial class DrawParticles2D : DrawProcess2D
                 {
                     foreach (var f in ParticleSetup())
                         AddDrawProcess(f);
+                    ParticleIndex++;
+                }
+                else
+                {
+                    ParticleIndex = 0;
                 }
             }, ProcessCallback == Draw2DProcessCallback.Physics);
         };

@@ -91,12 +91,28 @@ public partial class SaveNode : Node
         return config;
     }
 
+    private void ConfigSave(ConfigFile config, string file)
+    {
+        if (Password != "")
+            config.SaveEncryptedPass(file, Password);
+        else
+            config.Save(file);
+    }
+
+    private Error ConfigLoad(ConfigFile config, string file)
+    {
+        if (Password != "")
+            return config.LoadEncryptedPass(file, Password);
+        else
+            return config.Load(file);
+    }
+
     public void Save(string file, string section)
     {
         var config = new ConfigFile();
-        config.LoadEncryptedPass(file, Password);
+        ConfigLoad(config, file);
         config.SetSection(section, ExportDictionary());
-        config.SaveEncryptedPass(file, Password);
+        ConfigSave(config, file);
         FD.Print($"{GetPath()} saved at {file} ({section})");
 #if DEBUG
         if (Password != "") config.Save(file + ".cfg");
@@ -109,7 +125,7 @@ public partial class SaveNode : Node
     public void Load(string file, string section)
     {
         var config = new ConfigFile();
-        if (config.LoadEncryptedPass(file, Password) == Error.Ok)
+        if (ConfigLoad(config, file) == Error.Ok)
         {
             FD.Print($"{GetPath()} loaded from {file} ({section})");
             ImportDictionary(config.GetSection(section));

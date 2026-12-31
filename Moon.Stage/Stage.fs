@@ -21,7 +21,7 @@ module Stage =
             let idx = name.LastIndexOf '_'
             let name = if idx < 0 then name else name[..(idx - 1)]
 
-            dir + "/" + name + "_" + body + ext
+            dir + "/" + name + "_" + body + "." + ext
 
         | "" -> current
         | s -> s
